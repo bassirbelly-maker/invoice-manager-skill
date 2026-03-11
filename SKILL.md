@@ -21,13 +21,33 @@ description: |
 
 ## 快速使用
 
-### 一键处理
+### 方式一：IMAP 版本（推荐，支持多邮箱）
 
+不依赖 Mail.app，直接连接邮件服务器，支持 163、QQ、Gmail、Outlook 等任何 IMAP 邮箱。
+
+**首次使用配置：**
+```bash
+python3 ~/.openclaw/workspace/skills/invoice-manager/scripts/download_invoices_imap.py
+```
+按提示输入邮箱信息即可。
+
+**支持的邮箱：**
+- 163 邮箱 (imap.163.com)
+- QQ 邮箱 (imap.qq.com)
+- Gmail (imap.gmail.com)
+- Outlook (outlook.office365.com)
+- 任何支持 IMAP 的邮箱
+
+### 方式二：Mail.app 版本（macOS 专用）
+
+使用 macOS 自带的邮件应用。
+
+**一键处理：**
 ```bash
 ~/.openclaw/workspace/skills/invoice-manager/scripts/invoice_process.sh
 ```
 
-### 分步处理
+**分步处理：**
 
 **1. 下载发票:**
 ```bash
@@ -87,7 +107,8 @@ save attach in file savePath
 
 - Python 3
 - pdfplumber: `pip3 install pdfplumber`
-- Mac Mail.app 配置 163 邮箱
+- **IMAP 版本**: 无需 Mail.app，直接连接邮件服务器
+- **Mail.app 版本**: 需要配置 Mac 邮件应用
 
 ## 工作流程
 
