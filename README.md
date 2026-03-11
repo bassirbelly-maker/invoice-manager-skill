@@ -64,8 +64,8 @@ python3 ~/.openclaw/workspace/skills/invoice-manager/scripts/generate_report.py
 
 ## 命名格式
 
-- 报销: `金额-内容-公司.pdf` (例如: `100-餐饮-华安.pdf`)
-- 个人: `金额-内容-个人.pdf` (例如: `50-日用品-张龙.pdf`)
+- 报销: `金额-内容-目标公司.pdf` (例如: `100-餐饮-目标公司.pdf`)
+- 个人: `金额-内容-个人.pdf` (例如: `50-日用品-个人.pdf`)
 
 ## 配置
 
@@ -79,8 +79,8 @@ TARGET_DIR = Path.home() / "Desktop" / "发票文件夹"
 set theAccount to account "163"
 
 # 购买方关键词
-if '华安' in buyer_name:
-    return "华安"
+if '目标公司' in buyer_name:
+    return "目标公司"
 ```
 
 ## 重要说明

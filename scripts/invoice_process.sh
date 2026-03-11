@@ -157,10 +157,10 @@ def parse_invoice_info(text):
 
 def simplify_buyer(buyer_name):
     if not buyer_name:
-        return "张龙"
-    if '华安' in buyer_name:
-        return "华安"
-    return "张龙"
+        return "个人"
+    if '目标公司' in buyer_name:
+        return "目标公司"
+    return "个人"
 
 pdf_files = [f for f in 原始_dir.glob("*.pdf") if not f.name.startswith("_")]
 
@@ -169,8 +169,8 @@ for pdf_path in pdf_files:
         text = extract_invoice_info(pdf_path)
         info = parse_invoice_info(text)
         
-        if not info["购买方"] and '华安鑫创' in pdf_path.name:
-            info["购买方"] = "华安鑫创控股（北京）股份有限公司"
+        if not info["购买方"] and '目标公司' in pdf_path.name:
+            info["购买方"] = "目标公司"
         
         simple_buyer = simplify_buyer(info["购买方"])
         
@@ -182,7 +182,7 @@ for pdf_path in pdf_files:
         new_filename = f"{amount_int}-{info['开票内容']}-{simple_buyer}.pdf"
         new_filename = re.sub(r'[<>:"/\\|?*]', '_', new_filename)
         
-        dst_dir = 报销_dir if simple_buyer == "华安" else 个人_dir
+        dst_dir = 报销_dir if simple_buyer == "目标公司" else 个人_dir
         dst_path = dst_dir / new_filename
         
         if dst_path.exists():
@@ -262,8 +262,8 @@ def get_summary(directory):
 print("=" * 60)
 print("📊 发票汇总报告")
 print("=" * 60)
-print(f"📁 报销（华安）: {报销_count} 张, ¥{报销_amount:,}")
-print(f"📁 个人（张龙）: {个人_count} 张, ¥{个人_amount:,}")
+print(f"📁 报销（目标公司）: {报销_count} 张, ¥{报销_amount:,}")
+print(f"📁 个人: {个人_count} 张, ¥{个人_amount:,}")
 print("-" * 60)
 print(f"📈 总计: {报销_count + 个人_count} 张, ¥{报销_amount + 个人_amount:,}")
 print("=" * 60)

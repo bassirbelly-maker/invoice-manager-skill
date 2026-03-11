@@ -73,10 +73,10 @@ def parse_invoice_info(text):
 def simplify_buyer(buyer_name):
     """简化购买方名称"""
     if not buyer_name:
-        return "张龙"
-    if '华安' in buyer_name:
-        return "华安"
-    return "张龙"
+        return "个人"
+    if '目标公司' in buyer_name:
+        return "目标公司"
+    return "个人"
 
 def organize_invoices():
     TARGET_DIR = Path.home() / "Desktop" / "发票文件夹"
@@ -96,8 +96,8 @@ def organize_invoices():
             text = extract_invoice_info(pdf_path)
             info = parse_invoice_info(text)
             
-            if not info["购买方"] and '华安鑫创' in pdf_path.name:
-                info["购买方"] = "华安鑫创控股（北京）股份有限公司"
+            if not info["购买方"] and '目标公司' in pdf_path.name:
+                info["购买方"] = "目标公司"
             
             simple_buyer = simplify_buyer(info["购买方"])
             
@@ -109,7 +109,7 @@ def organize_invoices():
             new_filename = f"{amount_int}-{info['开票内容']}-{simple_buyer}.pdf"
             new_filename = re.sub(r'[<>:"/\\|?*]', '_', new_filename)
             
-            dst_dir = 报销_dir if simple_buyer == "华安" else 个人_dir
+            dst_dir = 报销_dir if simple_buyer == "目标公司" else 个人_dir
             dst_path = dst_dir / new_filename
             
             if dst_path.exists():
