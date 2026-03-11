@@ -2,12 +2,37 @@
 """
 整理发票
 识别发票内容并重命名分类
+支持自定义存储位置
 """
 
 import os
 import re
 import shutil
+import sys
 from pathlib import Path
+
+# 添加脚本目录到路径，以便导入 config_manager
+sys.path.insert(0, str(Path(__file__).parent))
+
+try:
+    from config_manager import load_config, get_target_dir, get_folders, setup_config_interactive, ensure_directories
+except ImportError:
+    # 如果 config_manager 不存在，使用默认配置
+    def load_config():
+        return {"target_dir": "~/Desktop/发票文件夹"}
+    def get_target_dir(config=None):
+        return Path.home() / "Desktop" / "发票文件夹"
+    def get_folders(config=None):
+        return {"原始文件": "原始文件", "报销": "报销", "个人": "个人"}
+    def ensure_directories(config=None):
+        target = get_target_dir(config)
+        folders = get_folders(config)
+        target.mkdir(parents=True, exist_ok=True)
+        for name in folders.values():
+            (target / name).mkdir(exist_ok=True)
+        return target
+    def setup_config_interactive():
+        return load_config()
 
 def extract_invoice_info(pdf_path):
     """提取发票PDF内容"""
@@ -79,13 +104,26 @@ def simplify_buyer(buyer_name):
     return "个人"
 
 def organize_invoices():
-    TARGET_DIR = Path.home() / "Desktop" / "发票文件夹"
-    原始_dir = TARGET_DIR / "原始文件"
-    报销_dir = TARGET_DIR / "报销"
-    个人_dir = TARGET_DIR / "个人"
+    """整理发票主函数"""
+    # 加载配置
+    config = load_config()
     
-    for d in [报销_dir, 个人_dir]:
-        d.mkdir(exist_ok=True)
+    # 确保目录存在
+    TARGET_DIR = ensure_directories(config)
+    folders = get_folders(config)
+    
+    原始_dir = TARGET_DIR / folders["原始文件"]
+    报销_dir = TARGET_DIR / folders["报销"]
+    个人_dir = TARGET_DIR / folders["个人"]
+    
+    print(f"📁 目标目录: {TARGET_DIR}")
+    print(f"📂 原始文件: {原始_dir}")
+    print(f"📂 报销: {报销_dir}")
+    print(f"📂 个人: {个人_dir}\n")
+    
+    if not 原始_dir.exists():
+        print(f"❌ 原始文件目录不存在: {原始_dir}")
+        return
     
     pdf_files = [f for f in 原始_dir.glob("*.pdf") if not f.name.startswith("_")]
     

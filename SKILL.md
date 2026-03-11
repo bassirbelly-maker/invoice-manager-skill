@@ -27,9 +27,12 @@ description: |
 
 **首次使用配置：**
 ```bash
+# 配置存储位置（可选，默认 ~/Desktop/发票文件夹）
+python3 ~/.openclaw/workspace/skills/invoice-manager/scripts/config_manager.py
+
+# 配置邮箱并下载发票
 python3 ~/.openclaw/workspace/skills/invoice-manager/scripts/download_invoices_imap.py
 ```
-按提示输入邮箱信息即可。
 
 **支持的邮箱：**
 - 163 邮箱 (imap.163.com)
@@ -66,12 +69,40 @@ python3 ~/.openclaw/workspace/skills/invoice-manager/scripts/remove_duplicates.p
 
 ## 文件结构
 
+默认存储位置：`~/Desktop/发票文件夹/`
+
 ```
 ~/Desktop/发票文件夹/
 ├── 原始文件/          # 临时存放下载的发票
 ├── 报销/              # 目标公司报销发票
 ├── 个人/              # 个人发票
 └── 发票汇总报告.txt
+```
+
+### 自定义存储位置
+
+**方式 1：交互式配置**
+```bash
+python3 ~/.openclaw/workspace/skills/invoice-manager/scripts/config_manager.py
+```
+
+**方式 2：环境变量**
+```bash
+export INVOICE_TARGET_DIR="~/Documents/发票"
+python3 ~/.openclaw/workspace/skills/invoice-manager/scripts/organize_invoices.py
+```
+
+**方式 3：配置文件**
+编辑 `~/.invoice_manager/config.json`:
+```json
+{
+  "target_dir": "~/Documents/发票",
+  "folders": {
+    "原始文件": "原始文件",
+    "报销": "报销",
+    "个人": "个人"
+  }
+}
 ```
 
 ## 命名格式

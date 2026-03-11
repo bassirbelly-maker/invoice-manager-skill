@@ -15,6 +15,25 @@ from email.header import decode_header
 from datetime import datetime
 from typing import List, Tuple, Optional
 
+# 添加脚本目录到路径
+sys.path.insert(0, str(Path(__file__).parent))
+
+try:
+    from config_manager import load_config, get_target_dir, get_folders, ensure_directories, setup_config_interactive
+except ImportError:
+    def load_config():
+        return {"target_dir": "~/Desktop/发票文件夹"}
+    def get_target_dir(config=None):
+        return Path.home() / "Desktop" / "发票文件夹"
+    def get_folders(config=None):
+        return {"原始文件": "原始文件", "报销": "报销", "个人": "个人"}
+    def ensure_directories(config=None):
+        target = get_target_dir(config)
+        target.mkdir(parents=True, exist_ok=True)
+        return target
+    def setup_config_interactive():
+        return load_config()
+
 # ============== 配置区域 ==============
 # 用户可以在使用前先配置这些变量，或者通过环境变量传入
 
@@ -50,8 +69,15 @@ EMAIL_CONFIGS = [
     # },
 ]
 
-# 保存路径
-TARGET_DIR = Path.home() / "Desktop" / "发票文件夹" / "原始文件"
+# 保存路径（从配置读取）
+def get_target_dir_from_config():
+    """从配置获取目标目录"""
+    config = load_config()
+    target = get_target_dir(config)
+    folders = get_folders(config)
+    return target / folders["原始文件"]
+
+TARGET_DIR = get_target_dir_from_config()
 
 # 发票关键词（邮件主题中包含这些词会被处理）
 INVOICE_KEYWORDS = ["发票", "电子发票", "增值税", "invoice", "receipt"]
